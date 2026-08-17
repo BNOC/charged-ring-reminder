@@ -15,8 +15,14 @@ only use a ring of recoil you are never nagged about the others.
 | Ring of recoil | 2550 | 40 damage reflected |
 | Ring of forging | 2568 | 140 iron smelts |
 
-Anything else can be watched by ID via **Additional item IDs** — the icon is taken from the
-game's own item sprite, so any item works.
+These three carry their charges on the player rather than in the item, so each has a single
+item ID that can be matched reliably. Items that store charges in the item itself — the ring
+of dueling, ring of wealth or amulet of glory — have a different ID per charge level (an
+amulet of glory has seven), so a single ID cannot match them and they are deliberately not
+supported.
+
+Icons are taken from the game's own item sprites via RuneLite's `ItemManager`, so no image
+is bundled for them.
 
 ## Configuration
 
@@ -25,7 +31,6 @@ game's own item sprite, so any item works.
 | Efaritay's aid | Remind me when Efaritay's aid is not equipped. |
 | Ring of recoil | Remind me when a ring of recoil is not equipped. |
 | Ring of forging | Remind me when a ring of forging is not equipped. |
-| Additional item IDs | Comma-separated item IDs to watch as well. Malformed entries are ignored. |
 | Scale | Integer multiplier applied to each icon. Values of 0 or below are ignored. |
 
 One icon is drawn per missing ring, left to right. The overlay can be moved like any other

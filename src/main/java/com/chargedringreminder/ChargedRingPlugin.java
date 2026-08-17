@@ -92,6 +92,10 @@ public class ChargedRingPlugin extends Plugin {
   /**
    * Only rings the user has explicitly enabled are watched, so someone who only cares about a ring
    * of recoil is never told about the others.
+   *
+   * <p>Deliberately limited to rings whose charges are tracked per player, so each has a single
+   * item ID. Items that carry their charges in the item itself, such as the ring of dueling or
+   * amulet of glory, have a different ID per charge level and cannot be matched by a single ID.
    */
   private void updateWatchedItemIds() {
     final Set<Integer> itemIds = new LinkedHashSet<>();
@@ -104,18 +108,6 @@ public class ChargedRingPlugin extends Plugin {
     }
     if (config.ringOfForging()) {
       itemIds.add(RING_OF_FORGING);
-    }
-
-    for (String token : config.additionalItemIds().split(",")) {
-      final String trimmed = token.trim();
-      if (trimmed.isEmpty()) {
-        continue;
-      }
-      try {
-        itemIds.add(Integer.parseInt(trimmed));
-      } catch (NumberFormatException e) {
-        log.debug("Ignoring malformed item id '{}'", trimmed);
-      }
     }
 
     watchedItemIds = itemIds;

@@ -43,21 +43,10 @@ public interface ChargedRingConfig extends Config {
   }
 
   @ConfigItem(
-      keyName = "additionalItemIds",
-      name = "Additional item IDs",
-      description =
-          "Comma-separated item IDs to watch as well as the options above. Look IDs up on the OSRS"
-              + " Wiki. Malformed entries are ignored.",
-      position = 4)
-  default String additionalItemIds() {
-    return "";
-  }
-
-  @ConfigItem(
       keyName = "scale",
       name = "Scale",
       description = "Integer multiplier applied to each icon. Values of 0 or below are ignored.",
-      position = 5)
+      position = 4)
   default int scale() {
     return 1;
   }
