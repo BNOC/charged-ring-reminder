@@ -22,10 +22,10 @@
 * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 nomnom */
-package com.recoilplugin.overlays;
+package com.efaritaysplugin.overlays;
 
-import com.recoilplugin.RecoilConfig;
-import com.recoilplugin.RecoilPlugin;
+import com.efaritaysplugin.EfaritaysConfig;
+import com.efaritaysplugin.EfaritaysPlugin;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
@@ -42,58 +42,60 @@ import net.runelite.client.ui.overlay.components.ImageComponent;
 import net.runelite.client.util.ImageUtil;
 
 @Slf4j
-public class RecoilOverlay extends Overlay {
+public class EfaritaysOverlay extends Overlay {
 
   private static final ScaledImage previouslyScaledImage = new ScaledImage();
-  private static BufferedImage recoilImage;
-  private final RecoilPlugin plugin;
-  private final RecoilConfig recoilConfig;
+  private static BufferedImage efaritaysImage;
+  private final EfaritaysPlugin plugin;
+  private final EfaritaysConfig efaritaysConfig;
 
   @Inject
-  RecoilOverlay(RecoilPlugin plugin, RecoilConfig config) throws PluginInstantiationException {
+  EfaritaysOverlay(EfaritaysPlugin plugin, EfaritaysConfig config)
+      throws PluginInstantiationException {
     super(plugin);
     setPriority(OverlayPriority.MED);
     setPosition(OverlayPosition.BOTTOM_LEFT);
     setLayer(OverlayLayer.ALWAYS_ON_TOP);
     this.plugin = plugin;
-    this.recoilConfig = config;
-    loadRecoilImage();
+    this.efaritaysConfig = config;
+    loadEfaritaysImage();
     previouslyScaledImage.scale = 1;
-    previouslyScaledImage.scaledBufferedImage = recoilImage;
+    previouslyScaledImage.scaledBufferedImage = efaritaysImage;
   }
 
-  private static void loadRecoilImage() {
-    recoilImage = ImageUtil.getResourceStreamFromClass(RecoilPlugin.class, "/ring_of_recoil.png");
+  private static void loadEfaritaysImage() {
+    efaritaysImage =
+        ImageUtil.getResourceStreamFromClass(EfaritaysPlugin.class, "/efaritays_aid.png");
   }
 
   @Override
   public Dimension render(Graphics2D graphics) {
-    if (!plugin.isRecoilPresent()) {
+    if (!plugin.isEfaritaysPresent()) {
       return null;
     }
 
-    BufferedImage scaledRecoilImage = scaleImage(recoilImage);
-    ImageComponent imagePanelComponent = new ImageComponent(scaledRecoilImage);
+    BufferedImage scaledEfaritaysImage = scaleImage(efaritaysImage);
+    ImageComponent imagePanelComponent = new ImageComponent(scaledEfaritaysImage);
     return imagePanelComponent.render(graphics);
   }
 
-  private BufferedImage scaleImage(BufferedImage recoilImage) {
-    if (previouslyScaledImage.scale == recoilConfig.scale() || recoilConfig.scale() <= 0) {
+  private BufferedImage scaleImage(BufferedImage efaritaysImage) {
+    if (previouslyScaledImage.scale == efaritaysConfig.scale() || efaritaysConfig.scale() <= 0) {
       return previouslyScaledImage.scaledBufferedImage;
     }
     log.debug("Rescaling image!");
-    int w = recoilImage.getWidth();
-    int h = recoilImage.getHeight();
-    BufferedImage scaledRecoilImage =
+    int w = efaritaysImage.getWidth();
+    int h = efaritaysImage.getHeight();
+    BufferedImage scaledEfaritaysImage =
         new BufferedImage(
-            recoilConfig.scale() * w, recoilConfig.scale() * h, BufferedImage.TYPE_INT_ARGB);
+            efaritaysConfig.scale() * w, efaritaysConfig.scale() * h, BufferedImage.TYPE_INT_ARGB);
     AffineTransform at = new AffineTransform();
-    at.scale(recoilConfig.scale(), recoilConfig.scale());
+    at.scale(efaritaysConfig.scale(), efaritaysConfig.scale());
     AffineTransformOp scaleOp = new AffineTransformOp(at, AffineTransformOp.TYPE_BILINEAR);
-    scaledRecoilImage = scaleOp.filter(recoilImage, scaledRecoilImage);
-    previouslyScaledImage.scaledBufferedImage = scaledRecoilImage;
-    previouslyScaledImage.scale = recoilConfig.scale();
-    return scaledRecoilImage;
+    scaledEfaritaysImage = scaleOp.filter(efaritaysImage, scaledEfaritaysImage);
+    previouslyScaledImage.scaledBufferedImage = scaledEfaritaysImage;
+    previouslyScaledImage.scale = efaritaysConfig.scale();
+    return scaledEfaritaysImage;
   }
 
   private static class ScaledImage {

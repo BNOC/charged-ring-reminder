@@ -1,7 +1,7 @@
-package com.recoilplugin;
+package com.efaritaysplugin;
 
+import com.efaritaysplugin.overlays.EfaritaysOverlay;
 import com.google.inject.Provides;
-import com.recoilplugin.overlays.RecoilOverlay;
 import java.util.Optional;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
@@ -16,49 +16,49 @@ import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.overlay.OverlayManager;
 
 @Slf4j
-@PluginDescriptor(name = "Ring of Recoil Notifier")
-public class RecoilPlugin extends Plugin {
+@PluginDescriptor(name = "Efaritays Aid Notifier")
+public class EfaritaysPlugin extends Plugin {
 
   @Inject private Client client;
 
-  @Inject private RecoilConfig config;
+  @Inject private EfaritaysConfig config;
 
-  @Inject private RecoilOverlay recoilOverlay;
+  @Inject private EfaritaysOverlay efaritaysOverlay;
 
   @Inject private OverlayManager overlayManager;
 
-  private boolean recoilPresent = true;
+  private boolean efaritaysPresent = true;
 
   @Override
   protected void startUp() {
-    log.info("Recoil Plugin started!");
-    overlayManager.add(recoilOverlay);
+    log.info("Efaritays Plugin started!");
+    overlayManager.add(efaritaysOverlay);
   }
 
   @Override
   protected void shutDown() {
-    log.info("Recoil plugin stopped!");
-    overlayManager.remove(recoilOverlay);
+    log.info("Efaritays plugin stopped!");
+    overlayManager.remove(efaritaysOverlay);
   }
 
   @Subscribe
   public void onGameTick(GameTick event) {
     final ItemContainer equipment = client.getItemContainer(InventoryID.EQUIPMENT);
     if (Optional.ofNullable(equipment).isPresent()) {
-      this.recoilPresent = !equipment.contains(2550);
+      this.efaritaysPresent = !equipment.contains(21140);
     }
   }
 
   @Provides
-  RecoilConfig provideConfig(ConfigManager configManager) {
-    return configManager.getConfig(RecoilConfig.class);
+  EfaritaysConfig provideConfig(ConfigManager configManager) {
+    return configManager.getConfig(EfaritaysConfig.class);
   }
 
-  public boolean isRecoilPresent() {
-    return recoilPresent;
+  public boolean isEfaritaysPresent() {
+    return efaritaysPresent;
   }
 
-  private void setRecoilPresent(boolean recoilPresent) {
-    this.recoilPresent = recoilPresent;
+  private void setEfaritaysPresent(boolean efaritaysPresent) {
+    this.efaritaysPresent = efaritaysPresent;
   }
 }
