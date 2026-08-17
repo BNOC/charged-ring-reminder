@@ -40,14 +40,13 @@ RuneLite overlay.
 
 This plugin began as a fork of
 [Ring of Recoil Notifier](https://github.com/delps1001/recoil-plugin) by Dalton DelPiano
-(delps1001), and has since been generalised to cover any charged ring. The original
-BSD 2-Clause licence and copyright are retained in [LICENSE](LICENSE).
+(delps1001), and was extended to cover several charged rings with each one opt-in. The
+original BSD 2-Clause licence and copyright are retained in [LICENSE](LICENSE).
 
 The overlay implementation additionally derives from RuneLite client code originally
 authored by Devin French, whose copyright notice is retained in the source header.
 
-Overlay icons are resolved at runtime from the game's item sprites via RuneLite's
-`ItemManager`. The plugin listing icon (`icon.png`) is from the
+The plugin listing icon (`icon.png`) is from the
 [OSRS Wiki](https://oldschool.runescape.wiki/).
 
 ## Development
