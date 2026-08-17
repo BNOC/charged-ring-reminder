@@ -16,10 +16,9 @@ only use a ring of recoil you are never nagged about the others.
 | Ring of forging | 2568 | 140 iron smelts |
 
 These three carry their charges on the player rather than in the item, so each has a single
-item ID that can be matched reliably. Items that store charges in the item itself — the ring
-of dueling, ring of wealth or amulet of glory — have a different ID per charge level (an
-amulet of glory has seven), so a single ID cannot match them and they are deliberately not
-supported.
+item ID that can be matched reliably. Rings that store charges in the item itself, such as
+the ring of dueling and ring of wealth, have a different ID per charge level, so a single ID
+cannot match them and they are not supported.
 
 Icons are taken from the game's own item sprites via RuneLite's `ItemManager`, so no image
 is bundled for them.

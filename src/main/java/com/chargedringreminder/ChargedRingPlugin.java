@@ -94,8 +94,8 @@ public class ChargedRingPlugin extends Plugin {
    * of recoil is never told about the others.
    *
    * <p>Deliberately limited to rings whose charges are tracked per player, so each has a single
-   * item ID. Items that carry their charges in the item itself, such as the ring of dueling or
-   * amulet of glory, have a different ID per charge level and cannot be matched by a single ID.
+   * item ID. Rings that carry their charges in the item itself, such as the ring of dueling or
+   * ring of wealth, have a different ID per charge level and cannot be matched by a single ID.
    */
   private void updateWatchedItemIds() {
     final Set<Integer> itemIds = new LinkedHashSet<>();
