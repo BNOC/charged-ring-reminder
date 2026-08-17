@@ -1,6 +1,6 @@
-package com.efaritaysplugin;
+package com.chargedringreminder;
 
-import com.efaritaysplugin.overlays.EfaritaysOverlay;
+import com.chargedringreminder.overlays.ChargedRingOverlay;
 import com.google.inject.Provides;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,14 +21,18 @@ import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.overlay.OverlayManager;
 
 @Slf4j
-@PluginDescriptor(name = "Efaritays Aid Notifier")
-public class EfaritaysPlugin extends Plugin {
+@PluginDescriptor(name = "Charged Ring Reminder")
+public class ChargedRingPlugin extends Plugin {
+
+  private static final int EFARITAYS_AID = 21140;
+  private static final int RING_OF_RECOIL = 2550;
+  private static final int RING_OF_FORGING = 2568;
 
   @Inject private Client client;
 
-  @Inject private EfaritaysConfig config;
+  @Inject private ChargedRingConfig config;
 
-  @Inject private EfaritaysOverlay efaritaysOverlay;
+  @Inject private ChargedRingOverlay chargedRingOverlay;
 
   @Inject private OverlayManager overlayManager;
 
@@ -39,27 +43,31 @@ public class EfaritaysPlugin extends Plugin {
 
   @Override
   protected void startUp() {
-    log.info("Efaritays Plugin started!");
+    log.info("Charged Ring Reminder started!");
     updateWatchedItemIds();
-    overlayManager.add(efaritaysOverlay);
+    overlayManager.add(chargedRingOverlay);
   }
 
   @Override
   protected void shutDown() {
-    log.info("Efaritays plugin stopped!");
-    overlayManager.remove(efaritaysOverlay);
+    log.info("Charged Ring Reminder stopped!");
+    overlayManager.remove(chargedRingOverlay);
     missingItemIds = Collections.emptyList();
   }
 
   @Subscribe
   public void onConfigChanged(ConfigChanged event) {
-    if (EfaritaysConfig.GROUP.equals(event.getGroup())) {
+    if (ChargedRingConfig.GROUP.equals(event.getGroup())) {
       updateWatchedItemIds();
     }
   }
 
   @Subscribe
   public void onGameTick(GameTick event) {
+    if (watchedItemIds.isEmpty()) {
+      return;
+    }
+
     final ItemContainer equipment = client.getItemContainer(InventoryID.EQUIPMENT);
     if (equipment == null) {
       // No equipment container yet (e.g. on the login screen); keep the last known state
@@ -81,9 +89,24 @@ public class EfaritaysPlugin extends Plugin {
     return missingItemIds;
   }
 
+  /**
+   * Only rings the user has explicitly enabled are watched, so someone who only cares about a ring
+   * of recoil is never told about the others.
+   */
   private void updateWatchedItemIds() {
     final Set<Integer> itemIds = new LinkedHashSet<>();
-    for (String token : config.itemIds().split(",")) {
+
+    if (config.efaritaysAid()) {
+      itemIds.add(EFARITAYS_AID);
+    }
+    if (config.ringOfRecoil()) {
+      itemIds.add(RING_OF_RECOIL);
+    }
+    if (config.ringOfForging()) {
+      itemIds.add(RING_OF_FORGING);
+    }
+
+    for (String token : config.additionalItemIds().split(",")) {
       final String trimmed = token.trim();
       if (trimmed.isEmpty()) {
         continue;
@@ -101,7 +124,7 @@ public class EfaritaysPlugin extends Plugin {
   }
 
   @Provides
-  EfaritaysConfig provideConfig(ConfigManager configManager) {
-    return configManager.getConfig(EfaritaysConfig.class);
+  ChargedRingConfig provideConfig(ConfigManager configManager) {
+    return configManager.getConfig(ChargedRingConfig.class);
   }
 }

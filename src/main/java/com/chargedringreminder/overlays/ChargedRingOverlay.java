@@ -22,10 +22,10 @@
 * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 nomnom */
-package com.efaritaysplugin.overlays;
+package com.chargedringreminder.overlays;
 
-import com.efaritaysplugin.EfaritaysConfig;
-import com.efaritaysplugin.EfaritaysPlugin;
+import com.chargedringreminder.ChargedRingConfig;
+import com.chargedringreminder.ChargedRingPlugin;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
@@ -44,10 +44,10 @@ import net.runelite.client.util.AsyncBufferedImage;
 import net.runelite.client.util.ImageUtil;
 
 @Slf4j
-public class EfaritaysOverlay extends Overlay {
+public class ChargedRingOverlay extends Overlay {
 
-  private final EfaritaysPlugin plugin;
-  private final EfaritaysConfig config;
+  private final ChargedRingPlugin plugin;
+  private final ChargedRingConfig config;
   private final ItemManager itemManager;
 
   /** Cached strip of icons, rebuilt only when the watched items, scale, or sprites change. */
@@ -56,7 +56,7 @@ public class EfaritaysOverlay extends Overlay {
   private String cachedStripKey;
 
   @Inject
-  EfaritaysOverlay(EfaritaysPlugin plugin, EfaritaysConfig config, ItemManager itemManager)
+  ChargedRingOverlay(ChargedRingPlugin plugin, ChargedRingConfig config, ItemManager itemManager)
       throws PluginInstantiationException {
     super(plugin);
     setPriority(OverlayPriority.MED);

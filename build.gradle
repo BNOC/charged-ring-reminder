@@ -25,7 +25,7 @@ dependencies {
     testImplementation group: 'net.runelite', name:'jshell', version: runeLiteVersion
 }
 
-group = 'com.efaritaysplugin'
+group = 'com.chargedringreminder'
 version = '1.1'
 sourceCompatibility = '11'
 targetCompatibility = '11'
